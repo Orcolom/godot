@@ -1,5 +1,6 @@
 name: 🔗 GHA
-on: [push, pull_request, merge_group, workflow_dispatch]
+# Fork: manual only, so branch pushes don't build every platform; releases go through fork_release.yml.
+on: [workflow_dispatch]
 
 concurrency:
   group: ${{ github.workflow }}|${{ github.ref_name }}
